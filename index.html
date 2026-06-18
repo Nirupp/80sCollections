@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>80's Collections — Handpicked Sarees</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --gold:  #b8963a;
+  --ink:   #1a0f05;
+  --cream: #faf6ec;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans:  'Jost', system-ui, sans-serif;
+  --ease:  cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+img  { display: block; max-width: 100%; }
+a    { text-decoration: none; color: inherit; }
+
+/* ── HEADER ── */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--cream);
+  height: 72px;
+  display: flex; align-items: center;
+  padding: 0 52px;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(184,150,58,.35);
+  box-shadow: 0 1px 16px rgba(0,0,0,.06);
+}
+.hdr-logo { display: flex; align-items: center; flex: none; }
+.hdr-logo img {
+  height: 90px; width: auto;
+  mix-blend-mode: multiply;
+}
+.hdr-nav {
+  display: flex; gap: 40px; align-items: center;
+  position: absolute; left: 50%; transform: translateX(-50%);
+}
+.hdr-nav a {
+  font-size: 9px; letter-spacing: .28em; text-transform: uppercase;
+  color: #666; font-weight: 400; transition: color .18s;
+}
+.hdr-nav a:hover { color: var(--ink); }
+.hdr-actions { display: flex; gap: 16px; align-items: center; flex: none; }
+.hdr-ig {
+  color: var(--gold); display: flex; align-items: center;
+  transition: opacity .18s;
+}
+.hdr-ig:hover { opacity: .65; }
+.btn-enquire {
+  padding: 9px 22px;
+  background: var(--ink); color: var(--cream);
+  font-size: 9px; letter-spacing: .25em; text-transform: uppercase;
+  font-weight: 500; font-family: var(--sans);
+  transition: opacity .18s;
+}
+.btn-enquire:hover { opacity: .78; }
+
+.hdr-spacer { height: 72px; }
+
+/* ── TAGLINE STRIP ── */
+.tagline {
+  background: var(--cream); padding: 11px 0;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  border-bottom: 1px solid rgba(184,150,58,.18);
+}
+.tagline-line { width: 60px; height: 1px; background: var(--gold); flex-shrink: 0; }
+.tagline span { font-size: 9px; letter-spacing: .38em; text-transform: uppercase; color: #888; }
+
+/* ── HERO ── */
+#hero {
+  background: var(--ink);
+  padding: 80px 52px 72px;
+  text-align: center;
+}
+.hero-eyebrow {
+  font-size: 9px; letter-spacing: .42em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px; font-weight: 400;
+}
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5.5vw, 72px);
+  font-weight: 300; line-height: .95;
+  color: #f0ebe0; letter-spacing: -.025em; margin-bottom: 32px;
+}
+.hero-h1 em { font-style: italic; }
+.hero-divider { width: 44px; height: 1px; background: var(--gold); margin: 0 auto 28px; }
+.hero-sub {
+  font-size: 13px; line-height: 2; color: rgba(255,255,255,.38);
+  letter-spacing: .04em; max-width: 380px;
+  margin: 0 auto 52px; font-weight: 300;
+}
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-hero-primary {
+  padding: 15px 52px;
+  background: var(--gold); color: var(--ink);
+  font-size: 9px; letter-spacing: .28em; text-transform: uppercase;
+  font-weight: 600; font-family: var(--sans); transition: opacity .2s;
+}
+.btn-hero-primary:hover { opacity: .85; }
+.btn-hero-secondary {
+  padding: 15px 52px;
+  border: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.45);
+  font-size: 9px; letter-spacing: .28em; text-transform: uppercase;
+  font-family: var(--sans);
+  transition: border-color .2s, color .2s;
+}
+.btn-hero-secondary:hover { border-color: rgba(255,255,255,.35); color: rgba(255,255,255,.7); }
+
+/* ── GALLERY ── */
+#gallery { background: var(--cream); padding: 96px 52px; }
+.gallery-inner { max-width: 1280px; margin: 0 auto; }
+.gallery-hd { text-align: center; margin-bottom: 64px; }
+.gallery-hd h2 {
+  font-family: var(--serif); font-size: 44px; font-weight: 300;
+  color: var(--ink); letter-spacing: -.02em;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+/* ── CARD ── */
+.card { display: flex; flex-direction: column; }
+.card-img-wrap {
+  position: relative; width: 100%; aspect-ratio: 3/4;
+  overflow: hidden; border-radius: 22px;
+
+  /* liquid glass border */
+  border: 1.5px solid rgba(255,255,255,.5);
+
+  /* layered depth shadows + inset specular rim */
+  box-shadow:
+    0 24px 64px rgba(0,0,0,.28),
+    0 8px 24px rgba(0,0,0,.14),
+    0 2px 8px rgba(0,0,0,.06),
+    inset 0 1.5px 0 rgba(255,255,255,.8),
+    inset 0 -1px 0 rgba(255,255,255,.1),
+    inset 1px 0 0 rgba(255,255,255,.18),
+    inset -1px 0 0 rgba(255,255,255,.18);
+
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.card:hover .card-img-wrap {
+  transform: translateY(-4px);
+  box-shadow:
+    0 36px 80px rgba(0,0,0,.34),
+    0 14px 32px rgba(0,0,0,.18),
+    0 4px 12px rgba(0,0,0,.08),
+    inset 0 1.5px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(255,255,255,.12),
+    inset 1px 0 0 rgba(255,255,255,.22),
+    inset -1px 0 0 rgba(255,255,255,.22);
+}
+
+/* glass specular sheen overlay */
+.card-img-wrap::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.22) 0%,
+    rgba(255,255,255,.07) 28%,
+    transparent 48%,
+    transparent 78%,
+    rgba(255,255,255,.04) 100%
+  );
+  z-index: 2; pointer-events: none;
+  transition: opacity .4s var(--ease);
+}
+.card:hover .card-img-wrap::before { opacity: .55; }
+
+/* shimmer sweep on hover */
+.card-img-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 55%; height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255,255,255,.22) 50%,
+    transparent 80%
+  );
+  z-index: 3; pointer-events: none; opacity: 0;
+}
+.card:hover .card-img-wrap::after {
+  opacity: 1;
+  animation: glass-shimmer .85s var(--ease) forwards;
+}
+@keyframes glass-shimmer {
+  to { left: 140%; }
+}
+
+.card-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .85s var(--ease);
+}
+.card:hover .card-img { transform: scale(1.04); }
+.card-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 18px 18px 22px;
+  background: linear-gradient(to bottom,
+    rgba(255,255,255,0) 0%,
+    rgba(255,252,245,.06) 25%,
+    rgba(240,230,210,.30) 60%,
+    rgba(220,208,182,.50) 100%);
+  backdrop-filter: blur(22px) saturate(1.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  border-top: 1px solid rgba(255,255,255,.45);
+}
+.card-fabric {
+  font-size: 9px; letter-spacing: .25em; text-transform: uppercase;
+  color: rgba(255,255,255,.9); margin-bottom: 6px;
+  text-shadow: 0 1px 6px rgba(0,0,0,.4);
+}
+.card-price {
+  font-family: var(--sans); font-size: 22px; font-weight: 600;
+  color: #fff; line-height: 1; letter-spacing: .01em;
+  text-shadow: 0 1px 8px rgba(0,0,0,.3);
+}
+.card-btns { display: flex; gap: 8px; padding-top: 12px; }
+.btn-card-wa {
+  flex: 1; padding: 11px 6px; text-align: center;
+  font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+  background: var(--ink); color: var(--cream); border-radius: 6px;
+  font-family: var(--sans); transition: opacity .18s;
+}
+.btn-card-wa:hover { opacity: .78; }
+.btn-card-dm {
+  flex: 1; padding: 11px 6px; text-align: center;
+  font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+  border: 1px solid #d4cfc4; color: #666; border-radius: 6px;
+  font-family: var(--sans); transition: border-color .18s, color .18s;
+}
+.btn-card-dm:hover { border-color: var(--gold); color: var(--gold); }
+
+.gallery-foot { text-align: center; margin-top: 64px; }
+.btn-view-more {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 40px;
+  border: 1px solid #d4cfc4; color: #666;
+  font-size: 9px; letter-spacing: .28em; text-transform: uppercase;
+  font-family: var(--sans); transition: border-color .18s, color .18s;
+}
+.btn-view-more:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── ABOUT ── */
+#about { background: var(--ink); padding: 100px 52px; }
+.about-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; gap: 80px; align-items: center;
+}
+.about-text { flex: 1; }
+.about-eyebrow {
+  font-size: 9px; letter-spacing: .38em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+.about-h2 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 72px); font-weight: 300;
+  color: #f0ebe0; line-height: 1; letter-spacing: -.025em; margin-bottom: 28px;
+}
+.about-body {
+  font-size: 14px; line-height: 2;
+  color: rgba(255,255,255,.38);
+  margin-bottom: 14px; max-width: 460px; font-weight: 300;
+}
+.btn-about-wa {
+  display: inline-block; padding: 13px 40px;
+  border: 1px solid var(--gold); color: var(--gold);
+  font-size: 9px; letter-spacing: .28em; text-transform: uppercase;
+  font-family: var(--sans); margin-top: 26px;
+  transition: background .18s, color .18s;
+}
+.btn-about-wa:hover { background: var(--gold); color: var(--ink); }
+.about-img {
+  flex: none; width: 360px; height: 480px;
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,.4);
+}
+.about-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── CONTACT ── */
+#contact { background: var(--cream); padding: 100px 52px; text-align: center; }
+.contact-eyebrow {
+  font-size: 9px; letter-spacing: .38em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+.contact-h2 {
+  font-family: var(--serif);
+  font-size: clamp(38px, 5vw, 64px); font-weight: 300;
+  color: var(--ink); letter-spacing: -.02em; margin-bottom: 16px;
+}
+.contact-sub {
+  font-size: 13px; line-height: 2; color: #888;
+  max-width: 400px; margin: 0 auto 48px; font-weight: 300;
+}
+.contact-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-contact-wa {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 52px;
+  background: var(--ink); color: var(--cream);
+  font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+  font-family: var(--sans); transition: opacity .18s;
+}
+.btn-contact-wa:hover { opacity: .78; }
+.btn-contact-ig {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 52px;
+  border: 1px solid #d4cfc4; color: #666;
+  font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+  font-family: var(--sans); transition: border-color .18s, color .18s;
+}
+.btn-contact-ig:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── FOOTER ── */
+footer {
+  background: #0d0906;
+  padding: 48px 52px 32px;
+  border-top: 1px solid var(--gold);
+}
+.footer-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 24px;
+  padding-bottom: 28px; border-bottom: 1px solid #1c1510;
+}
+.f-logo {
+  background: var(--cream); padding: 4px 12px;
+  border-radius: 3px; flex: none;
+  display: flex; align-items: center;
+}
+.f-logo img {
+  height: 64px; width: auto;
+  mix-blend-mode: multiply;
+}
+.f-tagline { font-size: 9px; letter-spacing: .32em; text-transform: uppercase; color: #555; }
+.f-icons { display: flex; gap: 20px; align-items: center; }
+.f-icon { color: var(--gold); display: flex; align-items: center; transition: opacity .18s; }
+.f-icon:hover { opacity: .65; }
+.f-copy { text-align: center; margin-top: 24px; font-size: 11px; color: #3a3228; }
+
+/* ── FLOATING WA (desktop) ── */
+.wa-float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 200;
+  width: 54px; height: 54px;
+  background: #25D366; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,.22);
+  transition: transform .22s, box-shadow .22s;
+}
+.wa-float:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.28); }
+
+/* ── MOBILE BOTTOM BAR ── */
+.mob-bar {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 500;
+  background: var(--ink);
+  border-top: 1px solid rgba(255,255,255,.06);
+  box-shadow: 0 -4px 20px rgba(0,0,0,.4);
+}
+.mob-bar-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  height: 56px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.mob-bar-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; font-family: var(--sans);
+  font-size: .5rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(255,255,255,.4); -webkit-tap-highlight-color: transparent;
+}
+.mob-bar-btn:active { opacity: .6; }
+.mob-bar-btn svg { width: 20px; height: 20px; }
+.mb-ig { border-right: 1px solid rgba(255,255,255,.06); }
+.mb-wa { color: #25D366; }
+.mb-wa svg { fill: #25D366; stroke: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .hdr-nav { display: none; }
+  header, .hdr-spacer { height: 60px; }
+  header { padding: 0 20px; }
+}
+@media (max-width: 768px) {
+  #hero    { padding: 56px 24px 48px; }
+  #gallery { padding: 52px 16px; }
+  #about   { padding: 56px 20px; }
+  #contact { padding: 56px 20px; }
+  footer   { padding: 36px 20px 24px; }
+  .about-inner { flex-direction: column; gap: 32px; }
+  .about-img { width: 100%; height: 260px; }
+}
+@media (max-width: 480px) {
+  body { padding-bottom: 56px; }
+  .gallery-grid { gap: 10px; }
+  .mob-bar  { display: block; }
+  .wa-float { display: none; }
+}
+
+  </style>
+</head>
+<body id="top">
+
+<!-- HEADER -->
+<header>
+  <a href="#top" class="hdr-logo">
+    <img src="logo.jpeg" alt="80s Collections" />
+  </a>
+  <nav class="hdr-nav">
+    <a href="#gallery">Collection</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hdr-actions">
+    <a href="https://instagram.com/80scollections" target="_blank" class="hdr-ig" aria-label="Instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+    </a>
+    <a href="https://wa.me/918008918880?text=Hi!%20I'd%20like%20to%20enquire%20about%20your%20sarees%20at%2080s%20Collections." target="_blank" class="btn-enquire">Enquire</a>
+  </div>
+</header>
+<div class="hdr-spacer"></div>
+
+<!-- TAGLINE STRIP -->
+<div class="tagline">
+  <div class="tagline-line"></div>
+  <span>Handpicked Sarees &middot; From Across India</span>
+  <div class="tagline-line"></div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">New Arrivals</p>
+  <h1 class="hero-h1">Draped in<br><em>Tradition</em></h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">Curated sarees from across India — Kanjivaram to Banarasi, Kasavu to Chanderi. Browse and enquire to order.</p>
+  <div class="hero-btns">
+    <a href="#gallery" class="btn-hero-primary">Browse Collection</a>
+    <a href="https://wa.me/918008918880?text=Hi!%20I'd%20like%20to%20enquire%20about%20your%20sarees%20at%2080s%20Collections." target="_blank" class="btn-hero-secondary">Chat on WhatsApp</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-hd">
+      <h2>The Collection</h2>
+    </div>
+    <div class="gallery-grid" id="grid"></div>
+    <div class="gallery-foot">
+      <a href="https://instagram.com/80scollections" target="_blank" class="btn-view-more">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+        View More on Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="about-eyebrow">Our Story</p>
+      <h2 class="about-h2">A curated<br>collection</h2>
+      <p class="about-body">Every saree in our collection is personally curated — sourced from master weavers across India, from Kanjivaram silks of Tamil Nadu to the Banarasi brocades of Varanasi, Kasavu weaves of Kerala to Chanderi silks of Madhya Pradesh.</p>
+      <p class="about-body">We post our latest arrivals on Instagram. Enquire via WhatsApp or DM us — and we'll guide you to the perfect piece.</p>
+      <a href="https://wa.me/918008918880?text=Hi!%20I'd%20like%20to%20enquire%20about%20your%20sarees%20at%2080s%20Collections." target="_blank" class="btn-about-wa">Chat on WhatsApp</a>
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=720&q=90&auto=format&fit=crop" alt="80s Collections store" />
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="contact-eyebrow">Get in Touch</p>
+  <h2 class="contact-h2">Found your saree?</h2>
+  <p class="contact-sub">Enquire directly — happy to help with fabric details, sizing, blouse matching, and delivery.</p>
+  <div class="contact-btns">
+    <a href="https://wa.me/918008918880?text=Hi!%20I'd%20like%20to%20enquire%20about%20a%20saree." target="_blank" class="btn-contact-wa">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      +91 80089 18880
+    </a>
+    <a href="https://instagram.com/80scollections" target="_blank" class="btn-contact-ig">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+      DM on Instagram
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="f-logo">
+      <img src="logo.jpeg" alt="80s Collections" />
+    </div>
+    <p class="f-tagline">Handpicked Sarees &middot; From Across India</p>
+    <div class="f-icons">
+      <a href="https://instagram.com/80scollections" target="_blank" class="f-icon" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/918008918880" target="_blank" class="f-icon" aria-label="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <p class="f-copy">&copy; 2026 80's Collections &middot; All rights reserved</p>
+</footer>
+
+<!-- FLOATING WA (desktop) -->
+<a href="https://wa.me/918008918880?text=Hi!%20I'd%20like%20to%20enquire%20about%20a%20saree." target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- MOBILE BOTTOM BAR -->
+<nav class="mob-bar">
+  <div class="mob-bar-inner">
+    <a href="https://instagram.com/80scollections" target="_blank" class="mob-bar-btn mb-ig">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+      <span>Instagram</span>
+    </a>
+    <a href="https://wa.me/918008918880?text=Hi!%20I'd%20like%20to%20enquire%20about%20a%20saree." target="_blank" class="mob-bar-btn mb-wa">
+      <svg viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+const WA = '918008918880';
+const IG = 'https://instagram.com/80scollections';
+
+/* ─── SAREE CATALOG ───────────────────────────────────────────
+   img: replace with your real photo URL (Instagram CDN, Google Drive direct link, etc.)
+   If no img is provided, a colour-placeholder is shown automatically.
+   price: number in INR
+─────────────────────────────────────────────────────────────── */
+const SAREES = [
+  { id: 'kanjivaram-silk',  fabric: 'Kanjivaram Silk',  price: 6500, bg: '#3d1a38', img: 'saree1.jpg' },
+  { id: 'kerala-kasavu',    fabric: 'Kerala Kasavu',    price: 3200, bg: '#6b1a0e', img: 'https://images.unsplash.com/photo-1616986491129-3e37cb654c82?w=900&q=92&auto=format&fit=crop' },
+  { id: 'banarasi-silk',    fabric: 'Banarasi Silk',    price: 8500, bg: '#5a1010', img: 'https://images.unsplash.com/photo-1588140686379-1b76a52103dc?w=900&q=92&auto=format&fit=crop' },
+  { id: 'cotton-handloom',  fabric: 'Cotton Handloom',  price: 1800, bg: '#2a3a1a', img: 'https://images.unsplash.com/photo-1717585679395-bbe39b5fb6bc?w=900&q=92&auto=format&fit=crop' },
+  { id: 'chanderi-silk',    fabric: 'Chanderi Silk',    price: 4200, bg: '#6b1414', img: 'https://images.unsplash.com/photo-1616756351484-798f37bdffa0?w=900&q=92&auto=format&fit=crop' },
+  { id: 'mysore-silk',      fabric: 'Mysore Silk',      price: 7800, bg: '#1a2a4a', img: 'https://plus.unsplash.com/premium_photo-1661962431511-32e4ebf7e5b0?w=900&q=92&auto=format&fit=crop' },
+  { id: 'tussar-silk',      fabric: 'Tussar Silk',      price: 5100, bg: '#3a1a0a', img: 'https://images.unsplash.com/photo-1601056639638-c53c50e13ead?w=900&q=92&auto=format&fit=crop' },
+  { id: 'pochampally-ikat', fabric: 'Pochampally Ikat', price: 3600, bg: '#4a2e1a', img: 'https://images.unsplash.com/photo-1613087088715-4b613e9b4d68?w=900&q=92&auto=format&fit=crop' },
+  { id: 'organza-silk',     fabric: 'Organza Silk',     price: 4800, bg: '#4a1010', img: 'https://plus.unsplash.com/premium_photo-1672953462470-18d87675c517?w=900&q=92&auto=format&fit=crop' },
+];
+
+function fmt(n) {
+  return '₹' + n.toLocaleString('en-IN');
+}
+
+function colorSvg(color, label) {
+  const lines = label.toUpperCase().split(' ');
+  const textEls = lines.map((w, i) =>
+    `<text x='200' y='${248 + i * 22}' text-anchor='middle' fill='rgba(255,255,255,0.28)' font-size='11' font-family='sans-serif' letter-spacing='4'>${w}</text>`
+  ).join('');
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='533'><rect width='400' height='533' fill='${color}'/><rect x='160' y='218' width='80' height='1' fill='rgba(255,255,255,0.2)'/>${textEls}<rect x='160' y='${258 + lines.length * 22}' width='80' height='1' fill='rgba(255,255,255,0.2)'/></svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+
+function waLink(s) {
+  const msg = `Hi! I'm interested in the ${s.fabric} saree (${fmt(s.price)}). Is it currently available?`;
+  return `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+
+function buildGrid() {
+  document.getElementById('grid').innerHTML = SAREES.map(s => `
+    <article class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="${s.img || colorSvg(s.bg, s.fabric)}" alt="${s.fabric}" loading="lazy" />
+        <div class="card-label">
+          <p class="card-fabric">${s.fabric}</p>
+          <p class="card-price">${fmt(s.price)}</p>
+        </div>
+      </div>
+      <div class="card-btns">
+        <a href="${waLink(s)}" target="_blank" class="btn-card-wa">WhatsApp</a>
+        <a href="${IG}" target="_blank" class="btn-card-dm">DM Us</a>
+      </div>
+    </article>
+  `).join('');
+}
+
+buildGrid();
+</script>
+</body>
+</html>
